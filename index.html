@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="html-root">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Which Method? · Pharmaceutics PT303</title>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Fredoka:wght@500;600;700&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --green:#58CC02; --green-d:#46A302; --green-l:#E8FFD6;
+      --blue:#1CB0F6; --blue-d:#1899D6; --blue-l:#E3F6FF;
+      --yellow:#FFC800; --yellow-d:#E5A500; --yellow-l:#FFF6D9;
+      --red:#FF4B4B; --red-d:#EA2B2B; --red-l:#FFDFE0;
+      --purple:#CE82FF; --purple-l:#F6ECFF;
+      --ink:#3C3C3C; --muted:#777; --line:#E5E5E5; --depth:#CECECE;
+      --bg:#F7F7F7; --card:#fff;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    html,body{height:100%}
+    body{
+      background:var(--bg); color:var(--ink); font-family:'Poppins',-apple-system,BlinkMacSystemFont,sans-serif;
+      display:flex; justify-content:center;
+    }
+    .wrap{width:100%;max-width:720px;min-height:100vh;display:flex;flex-direction:column;position:relative}
+    .ar{font-family:'Almarai','Poppins',sans-serif;direction:rtl;text-align:right}
+    body.hide-ar .ar{display:none}
+
+    /* ---------------- home ---------------- */
+    #home{padding:26px 18px 96px;display:none;flex-direction:column;gap:18px}
+    #home.on{display:flex}
+    .pill{
+      align-self:center;padding:6px 16px;border-radius:999px;background:var(--blue-l);color:var(--blue-d);
+      border:2px solid var(--blue);font-size:12px;font-weight:800;letter-spacing:.7px;text-transform:uppercase
+    }
+    h1{font-family:'Fredoka','Poppins',sans-serif;font-size:34px;line-height:1.1;text-align:center;font-weight:700;letter-spacing:-.5px}
+    .lede{text-align:center;color:var(--muted);font-size:14.5px;line-height:1.5;max-width:520px;margin:0 auto}
+    .lede-ar{font-size:15px;color:var(--ink);line-height:1.75;margin-top:2px}
+    .hero-note{
+      background:var(--yellow-l);border:2px solid var(--yellow);border-radius:16px;padding:12px 14px;font-size:13.5px;
+      line-height:1.55;box-shadow:0 3px 0 var(--yellow-d)
+    }
+    .cards{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+    .card{
+      display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:18px;
+      padding:14px 16px;cursor:pointer;box-shadow:0 4px 0 var(--depth);transition:transform .08s ease, box-shadow .08s ease;
+      text-align:left;width:100%;font-family:inherit;color:inherit
+    }
+    .card:active{transform:translateY(3px);box-shadow:0 1px 0 var(--depth)}
+    .card .num{
+      flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:15px;
+      background:var(--green-l);color:var(--green-d);border:2px solid var(--green)
+    }
+    .card .txt{flex:1 1 auto;min-width:0}
+    .card .t-en{font-weight:800;font-size:16px;letter-spacing:-.2px}
+    .card .t-ar{font-family:'Almarai',sans-serif;font-size:13.5px;color:var(--muted);margin-top:1px}
+    .card .cnt{flex:0 0 auto;font-weight:800;font-size:12.5px;color:var(--blue-d);background:var(--blue-l);border-radius:999px;padding:4px 10px}
+    .card.mix{background:linear-gradient(135deg,#F2FFF0,#EAF7FF);border-color:var(--green)}
+    .card.mix .num{background:#fff;border-color:var(--green);color:var(--green-d)}
+    footer{margin-top:auto;padding:26px 0 6px;text-align:center}
+    footer .by{font-size:11.5px;color:var(--muted);letter-spacing:.6px;text-transform:uppercase}
+    footer .name{
+      font-size:19px;font-weight:700;margin-top:4px;
+      background:linear-gradient(90deg,#58CC02,#1CB0F6,#FFC800,#58CC02);background-size:300% 100%;
+      -webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite
+    }
+    @keyframes shimmer{to{background-position:300% 0}}
+
+    /* ---------------- drill ---------------- */
+    #drill{display:none;flex-direction:column;min-height:100vh}
+    #drill.on{display:flex}
+    .topbar{display:flex;align-items:center;gap:12px;padding:14px 14px 10px;position:sticky;top:0;background:var(--bg);z-index:5}
+    .icon-btn{
+      flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--muted);
+      display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 0 var(--depth)
+    }
+    .icon-btn:active{transform:translateY(2px);box-shadow:none}
+    .bar-outer{flex:1 1 auto;height:16px;border-radius:999px;background:#E5E5E5;overflow:hidden}
+    .bar-in{height:100%;width:0;border-radius:999px;background:var(--green);transition:width .25s ease}
+    .counter{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--muted)}
+    .body{padding:4px 16px 130px;display:flex;flex-direction:column;gap:14px}
+    .chip{
+      align-self:flex-start;font-size:11.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+      color:var(--blue-d);background:var(--blue-l);border:2px solid var(--blue);border-radius:999px;padding:4px 12px
+    }
+    .qcard{background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px 16px;box-shadow:0 4px 0 var(--depth)}
+    .q-en{font-size:16.5px;line-height:1.45;font-weight:700;letter-spacing:-.1px}
+    .q-ar{margin-top:10px;font-size:14.5px;line-height:1.85;color:#5B5B5B;border-top:1px dashed var(--line);padding-top:10px}
+    .ask{margin-top:12px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+    .opts{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+    .opt{
+      display:flex;align-items:center;gap:12px;text-align:left;width:100%;font-family:inherit;color:inherit;
+      background:#fff;border:2px solid var(--line);border-radius:16px;padding:13px 14px;font-size:14.5px;line-height:1.4;
+      font-weight:600;cursor:pointer;box-shadow:0 4px 0 var(--depth);transition:transform .08s ease, box-shadow .08s ease
+    }
+    .opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--depth)}
+    .opt .k{
+      flex:0 0 auto;width:26px;height:26px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;
+      font-size:12px;font-weight:900;color:var(--muted)
+    }
+    .opt.good{border-color:var(--green);background:var(--green-l);box-shadow:0 4px 0 var(--green-d)}
+    .opt.good .k{border-color:var(--green);color:var(--green-d)}
+    .opt.bad{border-color:var(--red);background:var(--red-l);box-shadow:0 4px 0 var(--red-d)}
+    .opt.bad .k{border-color:var(--red);color:var(--red-d)}
+    .opt.dim{opacity:.55}
+    .panel{display:none;flex-direction:column;gap:10px;animation:rise .28s ease}
+    .panel.on{display:flex}
+    @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    .verdict{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px}
+    .verdict.ok{color:var(--green-d)} .verdict.no{color:var(--red-d)}
+    .why{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 15px;box-shadow:0 4px 0 var(--depth)}
+    .why .lab{font-size:11px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+    .why .en{font-size:14.5px;line-height:1.5;margin-top:6px}
+    .why .ar{font-size:14px;line-height:1.85;margin-top:10px;color:#4A4A4A;border-top:1px dashed var(--line);padding-top:10px}
+    .cue{
+      display:flex;align-items:flex-start;gap:10px;background:var(--yellow-l);border:2px solid var(--yellow);border-radius:16px;
+      padding:12px 14px;box-shadow:0 3px 0 var(--yellow-d)
+    }
+    .cue .tag{font-size:10.5px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#8A6A00;flex:0 0 auto;padding-top:2px}
+    .cue .val{font-size:13.5px;line-height:1.45;font-weight:700;color:#6B5200}
+    .foot-actions{
+      position:fixed;bottom:0;left:0;right:0;padding:12px 16px 18px;background:linear-gradient(180deg,rgba(247,247,247,0),var(--bg) 32%);
+      display:flex;justify-content:center;pointer-events:none
+    }
+    .foot-actions .inner{width:100%;max-width:720px;pointer-events:auto}
+    .btn{
+      width:100%;border:none;border-radius:16px;padding:15px 18px;font-family:inherit;font-size:15px;font-weight:900;
+      letter-spacing:.4px;text-transform:uppercase;color:#fff;background:var(--green);box-shadow:0 5px 0 var(--green-d);cursor:pointer
+    }
+    .btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--green-d)}
+    .btn.ghost{background:#fff;color:var(--muted);box-shadow:0 5px 0 var(--depth);border:2px solid var(--line)}
+    .btn.blue{background:var(--blue);box-shadow:0 5px 0 var(--blue-d)}
+
+    /* ---------------- done ---------------- */
+    #done{display:none;flex-direction:column;padding:40px 20px 60px;gap:16px;min-height:100vh;justify-content:center;text-align:center}
+    #done.on{display:flex}
+    .score{font-family:'Fredoka',sans-serif;font-size:58px;font-weight:700;color:var(--green-d);line-height:1}
+    .done-t{font-size:18px;font-weight:800}
+    .miss{display:flex;flex-direction:column;gap:8px;text-align:left;margin-top:6px}
+    .miss .row{background:#fff;border:2px solid var(--line);border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.45;box-shadow:0 3px 0 var(--depth)}
+    .miss .row b{color:var(--yellow-d)}
+    .btns{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+
+    .lang{
+      position:fixed;right:14px;bottom:78px;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);
+      background:#fff;color:var(--blue-d);font-family:'Almarai',sans-serif;font-weight:800;font-size:15px;
+      box-shadow:0 3px 0 var(--depth);cursor:pointer;z-index:20;display:grid;place-items:center
+    }
+    .lang.off{color:var(--muted)}
+    body:not(.in-drill) .lang{bottom:18px}
+    body.in-drill .lang{bottom:88px}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- home -->
+    <section id="home">
+      <div class="pill">PT303 / 303C · بصمجة المسائل</div>
+      <h1>Which method?</h1>
+      <p class="lede">No calculators here. Every question is about recognising the type: which law, which move, which unit.</p>
+      <p class="lede ar lede-ar">مفيش حسابات هنا. كل سؤال عن إنك تعرف نوع المسألة: أنهي قانون، وأنهي حركة، وأنهي وحدة.</p>
+      <div class="hero-note">
+        <b>How to use it:</b> read the wording, pick the method, then read the cue word. That cue is what you look for in the exam.
+        <div class="ar" style="margin-top:8px;font-size:13.5px;line-height:1.8">اقرا صيغة السؤال، اختار الطريقة، وبعدين بص على الكلمة المفتاحية. الكلمة دي هي اللي تدوّر عليها في الامتحان.</div>
+      </div>
+      <div class="cards" id="cards"></div>
+      <footer>
+        <div class="by">This website was created by</div>
+        <div class="name">𝓐𝓱𝓶𝓮𝓭 𝓜𝓸𝓼𝓽𝓪𝓯𝓪</div>
+      </footer>
+    </section>
+
+    <!-- drill -->
+    <section id="drill">
+      <div class="topbar">
+        <button class="icon-btn" id="exit" aria-label="Back">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>
+        </button>
+        <div class="bar-outer"><div class="bar-in" id="bar"></div></div>
+        <div class="counter" id="counter">0 / 0</div>
+      </div>
+      <div class="body">
+        <div class="chip" id="chip">Which method?</div>
+        <div class="qcard">
+          <div class="q-en" id="q-en"></div>
+          <div class="q-ar ar" id="q-ar"></div>
+        </div>
+        <div class="opts" id="opts"></div>
+        <div class="panel" id="panel">
+          <div class="verdict" id="verdict"></div>
+          <div class="why">
+            <div class="lab">Why</div>
+            <div class="en" id="why-en"></div>
+            <div class="ar" id="why-ar"></div>
+          </div>
+          <div class="cue"><div class="tag">Cue word</div><div class="val" id="cue-val"></div></div>
+        </div>
+      </div>
+      <div class="foot-actions"><div class="inner"><button class="btn" id="next">Next</button></div></div>
+    </section>
+
+    <!-- done -->
+    <section id="done">
+      <div class="score" id="score">0 / 0</div>
+      <div class="done-t">That is the whole set. The cues below are the ones that caught you.</div>
+      <div class="miss" id="miss"></div>
+      <div class="btns">
+        <button class="btn blue" id="again">Run the ones I missed</button>
+        <button class="btn ghost" id="home-btn">Back to the sections</button>
+      </div>
+      <footer>
+        <div class="by">This website was created by</div>
+        <div class="name">𝓐𝓱𝓶𝓮𝓭 𝓜𝓸𝓼𝓽𝓪𝓯𝓪</div>
+      </footer>
+    </section>
+
+    <button class="lang" id="lang" title="Show or hide the Arabic">ع</button>
+  </div>
+
+  <script>
+/* Pharmaceutics PT303 — recognition drill data
+   Each question: { s: section id, en, ar, opts[], a, why, whyAr, cue } */
+
+const SECTIONS = [
+  { id: 'm', n: '01', title: 'Which method?', ar: 'إيه الطريقة؟', sub: 'Wording → the law you reach for', subAr: 'من صيغة السؤال تعرف القانون' },
+  { id: 'p', n: '02', title: 'Look-alikes', ar: 'المتشابهات', sub: 'Two wordings, one letter apart', subAr: 'سؤالين شبه بعض والفرق سطر' },
+  { id: 'w', n: '03', title: 'Water & alcohol', ar: 'المية والكحول', sub: 'Subtract or not, and which from which', subAr: 'نطرح ولا لأ، ونطرح مين من مين' },
+  { id: 'u', n: '04', title: 'w/w or v/v', ar: 'وزن ولا حجم', sub: 'Weights against volumes', subAr: 'إمتى بالوزن وإمتى بالحجم' },
+  { id: 'r', n: '05', title: 'Ratio ↔ %', ar: 'النسبة والـ%', sub: '1:X to percentage and back', subAr: 'من 1:X للنسبة المئوية وبالعكس' },
+  { id: 'c', n: '06', title: 'Two or three', ar: 'مكوّنين ولا تلاتة', sub: 'How many components, how many lattices', subAr: 'كام مكوّن وكام شبكة' }
+];
+
+const QDATA = [
+
+  /* ---------------------------------------------- 01 which method */
+  {
+    s: 'm',
+    en: 'You have 500 mL of ethanol 15 %v/v and you need 1 L of 5 %v/v. Which method gets you there?',
+    ar: 'معاك 500 مللي إيثانول 15% v/v وعايز لتر 5% v/v. إيه الطريقة؟',
+    opts: ['C1V1 = C2V2, then subtract to get the water', 'Alligation medial', 'Alligation alternate', 'Ratio strength conversion'],
+    a: 0,
+    why: 'One solution plus solvent, with the starting strength and the target strength given. C1V1 = C2V2 gives the final volume, and the water is what is left after subtracting.',
+    whyAr: 'محلول واحد + مذيب، ومعاك التركيز الابتدائي والهدف. القانون يديك الحجم النهائي، والمية هي الفرق.',
+    cue: '“need 1 L of 5 %” — one solution and a target strength'
+  },
+  {
+    s: 'm',
+    en: '100 mL of solution (B) 90 %v/v is mixed with 100 mL of ethanol 15 %v/v. What is the strength of the mixture?',
+    ar: '100 مللي من المحلول (B) 90% v/v اتخلطوا مع 100 مللي إيثانول 15% v/v. التركيز النهائي كام؟',
+    opts: ['Alligation medial', 'Alligation alternate', 'C1V1 = C2V2', 'Ratio strength conversion'],
+    a: 0,
+    why: 'Two solutions, both strengths known, both volumes known, and the unknown is the final strength. That is medial: sum of C×V over sum of V.',
+    whyAr: 'محلولين، التركيزين والأحجام معروفين، والمجهول هو التركيز النهائي. ده medial: مجموع C×V على مجموع V.',
+    cue: '“what is the strength of the mixture”, with both volumes given'
+  },
+  {
+    s: 'm',
+    en: 'In what proportion should ethanol 90 %v/v and ethanol 10 %v/v be mixed to give 15 %v/v?',
+    ar: 'بأي نسبة نخلط إيثانول 90% v/v مع إيثانول 10% v/v عشان نطلع 15% v/v؟',
+    opts: ['Alligation alternate', 'Alligation medial', 'C1V1 = C2V2', 'Percentage conversion'],
+    a: 0,
+    why: 'Both strengths are known, the target is known, and the unknown is the ratio of parts. That is the lattice: alternate.',
+    whyAr: 'التركيزين معروفين والهدف معروف، والمجهول هو نسبة الأجزاء. دي الشبكة: alternate.',
+    cue: '“in what proportion”'
+  },
+  {
+    s: 'm',
+    en: 'A sodium benzoate solution is 1:70 w/v. Express it as a percentage.',
+    ar: 'محلول بنزوات صوديوم 1:70 w/v. حوّله لنسبة مئوية.',
+    opts: ['Ratio strength to percentage: 100 ÷ X', 'Alligation medial', 'C1V1 = C2V2', 'Alligation alternate'],
+    a: 0,
+    why: 'A ratio strength is 1 g in X mL, so the percentage is 100 ÷ X. No volumes, no mixing — just a change of form.',
+    whyAr: 'النسبة 1:X معناها 1 جم في X مللي، فالنسبة المئوية = 100 ÷ X. مفيش خلط ولا أحجام، مجرد تغيير شكل.',
+    cue: '“1:X” and “express as a percentage”'
+  },
+  {
+    s: 'm',
+    en: 'How much water must be added to 300 mL of peppermint water 30 %v/v to make it 7.5 %v/v?',
+    ar: 'كام مللي مية نضيفهم على 300 مللي مية نعناع 30% v/v عشان تبقى 7.5% v/v؟',
+    opts: ['C1V1 = C2V2, then V2 − 300', 'Alligation alternate', 'Ratio strength conversion', 'Alligation medial with water as a component'],
+    a: 0,
+    why: 'The drug is fixed while solvent is added. The formula gives the final volume, and the water added is V2 minus the 300 mL you started with.',
+    whyAr: 'الدواء ثابت والمذيب هو اللي بيزيد. القانون يديك الحجم النهائي، والمية المضافة = V2 − 300.',
+    cue: '“how much water must be added”'
+  },
+  {
+    s: 'm',
+    en: 'You need 100 g of a 3 %w/w lidocaine ointment, and you have 5 %w/w and 1 %w/w. How many grams of each?',
+    ar: 'عايز 100 جرام مرهم ليدوكايين 3% w/w، وعندك 5% w/w و 1% w/w. كام جرام من كل واحد؟',
+    opts: ['Alligation alternate, then scale the parts to 100 g', 'Alligation medial', 'C1V1 = C2V2', 'Ratio strength conversion'],
+    a: 0,
+    why: 'Two known strengths and a known target, and the answer is a proportion that is then scaled: part ÷ total parts × 100 g.',
+    whyAr: 'تركيزين معروفين وهدف معروف، والمطلوب نسبة تتوزع على 100 جرام: الجزء ÷ مجموع الأجزاء × 100.',
+    cue: '“how many grams of each” after two strengths'
+  },
+  {
+    s: 'm',
+    en: 'How much of the 90 %v/v stock do you measure to prepare 250 mL of 70 %v/v?',
+    ar: 'كام مللي من الستوك 90% v/v آخد عشان أحضّر 250 مللي 70% v/v؟',
+    opts: ['C1V1 = C2V2, solving for V1', 'Alligation medial', 'Alligation alternate', 'Ratio strength conversion'],
+    a: 0,
+    why: 'The final volume is fixed at 250 mL and the unknown is the volume of the concentrated solution: V1 = C2V2 ÷ C1. No lattice needed.',
+    whyAr: 'الحجم النهائي ثابت 250 مللي والمجهول هو حجم المحلول المركّز: V1 = C2V2 ÷ C1. مفيش شبكة هنا.',
+    cue: '“prepare 250 mL of …” plus a stock strength'
+  },
+  {
+    s: 'm',
+    en: 'Express 0.75 %w/v as mg/mL.',
+    ar: 'عبّر عن 0.75% w/v بالـ mg/mL.',
+    opts: ['Percentage conversion: same strength, different units', 'Alligation medial', 'C1V1 = C2V2', 'Alligation alternate'],
+    a: 0,
+    why: '0.75 g in 100 mL is 750 mg in 100 mL, which is 7.5 mg/mL. The strength never changes, only the units it is written in.',
+    whyAr: '0.75 جم في 100 مللي = 750 ملجم في 100 مللي = 7.5 mg/mL. التركيز ما اتغيرش، الوحدات بس.',
+    cue: '“express … as” — the strength does not change'
+  },
+  {
+    s: 'm',
+    en: 'Prepare a 4 %w/w ointment from three strengths: 5 %w/w, 1 %w/w and 0.5 %w/w.',
+    ar: 'حضّر مرهم 4% w/w من تلات تركيزات: 5% و 1% و 0.5% w/w.',
+    opts: ['Alligation alternate with two lattices sharing one component', 'Alligation medial', 'C1V1 = C2V2', 'Ratio strength conversion'],
+    a: 0,
+    why: 'The target sits between the three given strengths, so you draw one lattice for 5 % against 1 % and another for 5 % against 0.5 %, then add the parts that belong to 5 %.',
+    whyAr: 'الهدف بين التلات تركيزات، فترسم شبكة لـ5% مع 1% وشبكة تانية لـ5% مع 0.5%، وبعدين تجمع أجزاء الـ5%.',
+    cue: 'three strengths given for one target'
+  },
+  {
+    s: 'm',
+    en: 'Ethanol 90 %v/v and 10 %v/v give 15 %v/v, and the question asks how many mL of each for 1 L. What do you do?',
+    ar: 'إيثانول 90% و10% بيدّوا 15% v/v، والسؤال بيسأل كام مللي من كل واحد للتر. تعمل إيه؟',
+    opts: ['Alternate alligation, then scale the ratio to 1000 mL', 'Medial alligation, then scale to 1000 mL', 'C1V1 = C2V2 for each solution', 'Ratio strength conversion'],
+    a: 0,
+    why: 'Strengths known and volumes unknown is alternate. The lattice gives parts, and the parts are then multiplied by the factor that makes the total 1 L.',
+    whyAr: 'التركيزات معروفة والأحجام مجهولة = alternate. الشبكة تديك أجزاء، وبعدين تضربها في معامل يخلي المجموع لتر.',
+    cue: '“how many mL of each” for a stated total volume'
+  },
+
+  /* ---------------------------------------------- 02 look-alikes */
+  {
+    s: 'p',
+    en: 'A: “Dilute 100 mL to 500 mL.”  B: “Add 500 mL of water to 100 mL.” What is the difference?',
+    ar: 'أ: “خفّف 100 مللي لـ500 مللي”. ب: “ضيف 500 مللي مية على 100 مللي”. إيه الفرق؟',
+    opts: ['A ends at 500 mL; B ends at 600 mL', 'Nothing, both end at 500 mL', 'A is an alligation, B is a dilution', 'In A you subtract, in B you do not'],
+    a: 0,
+    why: 'In A the number is where you stop filling, so V2 = 500. In B the number is what you pour in, so V2 = 100 + 500 = 600. Only A lets the number go straight into the formula.',
+    whyAr: 'في أ الرقم هو آخر حجم توصل له، يعني V2 = 500. في ب الرقم هو اللي بتحطه، يعني V2 = 600. الرقم في أ بس هو اللي يدخل القانون على طول.',
+    cue: '“dilute to” = final volume; “add” = extra volume'
+  },
+  {
+    s: 'p',
+    en: 'A: “What is the strength after mixing 100 mL of 90 %v/v with 100 mL of 15 %v/v?”  B: “What volume of 90 %v/v must be mixed with 15 %v/v to give 200 mL of 52.5 %v/v?”',
+    ar: 'أ: “التركيز بعد خلط 100 مللي 90% مع 100 مللي 15%؟” ب: “كام مللي من 90% يتخلطوا مع 15% عشان نطلع 200 مللي 52.5%؟”',
+    opts: ['A is medial, B is alternate', 'A is alternate, B is medial', 'Both are medial', 'Both are alternate'],
+    a: 0,
+    why: 'A: volumes known, strength unknown → medial. B: strengths known, volumes unknown → alternate. Same numbers, opposite direction.',
+    whyAr: 'أ: الأحجام معروفة والتركيز مجهول → medial. ب: التركيزات معروفة والأحجام مجهولة → alternate. نفس الأرقام في اتجاه معاكس.',
+    cue: '“what is the strength” = medial; “what volume” = alternate'
+  },
+  {
+    s: 'p',
+    en: 'A: “How much water is needed to dilute 100 mL of 30 % to 7.5 %?”  B: “What is the final volume after adding water to 100 mL of 30 % until it is 7.5 %?”',
+    ar: 'أ: “كام مية تلزم لتخفيف 100 مللي 30% لـ7.5%؟” ب: “الحجم النهائي بعد إضافة مية لـ100 مللي 30% لحد 7.5%؟”',
+    opts: ['B stops at V2; A needs one more step, V2 − 100', 'They need exactly the same single step', 'A is an alligation', 'B has no solution'],
+    a: 0,
+    why: 'The formula is the same in both. A asks for the water, so after V2 you subtract the 100 mL you started with. B is the formula answer itself.',
+    whyAr: 'القانون واحد في الاتنين. أ بيسأل عن المية، فبعد V2 تطرح الـ100 اللي بدأت بيهم. ب هو ناتج القانون نفسه.',
+    cue: '“how much water” = V2 − V1'
+  },
+  {
+    s: 'p',
+    en: 'A: “1:300 w/v”.  B: “1 g in 300 mL”. Are they the same?',
+    ar: 'أ: “1:300 w/v”. ب: “1 جم في 300 مللي”. هما نفس الحاجة؟',
+    opts: ['Yes, identical', 'No, 1:300 means 1 g in 100 mL', 'No, 1:300 is a volume ratio', 'Only if the density is 1'],
+    a: 0,
+    why: '1:X w/v reads as 1 g of solute in X mL of preparation, so 1:300 is 1 g in 300 mL, which is 0.333 %w/v.',
+    whyAr: '1:X w/v معناها 1 جم في X مللي من المستحضر، يعني 1:300 = 1 جم في 300 مللي = 0.333% w/v.',
+    cue: '“1:X w/v” reads as 1 g in X mL'
+  },
+  {
+    s: 'p',
+    en: 'A: “0.5 %w/w”.  B: “0.5 %w/v”. What changes?',
+    ar: 'أ: “0.5% w/w”. ب: “0.5% w/v”. إيه اللي بيتغير؟',
+    opts: ['A is 0.5 g per 100 g; B is 0.5 g per 100 mL', 'Nothing, both are per 100 mL', 'A is per 100 mL and B per 100 g', 'A is a ratio strength'],
+    a: 0,
+    why: 'The second letter names the whole preparation: w means it was weighed, v means it was measured. An ointment is w/w, a solution is usually w/v.',
+    whyAr: 'الحرف التاني بيوصف المستحضر كله: w معناه اتوزن، v معناه اتقاس. المرهم w/w والمحلول غالبًا w/v.',
+    cue: 'the second letter is the preparation'
+  },
+  {
+    s: 'p',
+    en: 'A: “Dilute 250 mL of 90 %v/v to 70 %v/v.”  B: “Prepare 70 %v/v by adding water to 250 mL of 90 %v/v.”',
+    ar: 'أ: “خفّف 250 مللي 90% لـ70%”. ب: “حضّر 70% بإضافة مية لـ250 مللي 90%”.',
+    opts: ['Same calculation: V2 from the formula, then subtract 250 if the water is asked for', 'A needs alligation alternate', 'B cannot be solved', 'They give different final volumes'],
+    a: 0,
+    why: 'Adding water is how you dilute, so both go through C1V1 = C2V2. The only thing that changes is whether the answer wanted is V2 or V2 − 250.',
+    whyAr: 'إضافة المية هي التخفيف، فالاتنين بيمشوا على C1V1 = C2V2. اللي بيتغير هو المطلوب: V2 ولا V2 − 250.',
+    cue: 'the verb changes, the formula does not'
+  },
+  {
+    s: 'p',
+    en: 'A: “What is the concentration after mixing?”  B: “In what proportion are they mixed?”',
+    ar: 'أ: “التركيز بعد الخلط؟” ب: “بأي نسبة يتخلطوا؟”',
+    opts: ['A answers in %, B answers in parts of a ratio', 'Both answer in %', 'A needs the target strength', 'B needs the final volume'],
+    a: 0,
+    why: 'Medial returns a strength; alternate returns parts. If the question asks for parts, leave them as parts — do not turn them into a percentage.',
+    whyAr: 'medial بيرجّع تركيز، وalternate بيرجّع أجزاء. لو السؤال طالب أجزاء سيبها أجزاء، ما تحولهاش نسبة.',
+    cue: '“concentration” versus “proportion”'
+  },
+  {
+    s: 'p',
+    en: 'A: “How much stock is needed for 250 mL of 70 %?”  B: “How much water turns 250 mL of 90 % into 70 %?”',
+    ar: 'أ: “كام ستوك يلزم لـ250 مللي 70%؟” ب: “كام مية تحوّل 250 مللي 90% لـ70%؟”',
+    opts: ['A solves for V1; B solves for V2 then subtracts V1', 'Both solve for V2 − V1', 'Both are alligation alternate', 'A is medial'],
+    a: 0,
+    why: 'A already gives you the final volume, so the unknown is the concentrated part: V1 = C2V2 ÷ C1. B gives the starting volume, so you find V2 and subtract.',
+    whyAr: 'أ معاك الحجم النهائي، فالمجهول هو الجزء المركّز: V1 = C2V2 ÷ C1. ب معاك الحجم الابتدائي، فتطلع V2 وتطرح.',
+    cue: 'check which volume the question already gave you'
+  },
+
+  /* ---------------------------------------------- 03 water & alcohol */
+  {
+    s: 'w',
+    en: 'You add 300 mL of water to 100 mL of a 30 %v/v solution. What goes into the formula as V2?',
+    ar: 'ضفت 300 مللي مية على 100 مللي محلول 30% v/v. إيه اللي يدخل القانون كـ V2؟',
+    opts: ['400 mL, solution plus water', '300 mL, the water only', '100 mL, the solution only', '200 mL, the difference'],
+    a: 0,
+    why: 'The water is part of the final preparation, so it belongs in the final volume: V2 = 100 + 300 = 400 mL.',
+    whyAr: 'المية جزء من المستحضر النهائي، فبتدخل في الحجم النهائي: V2 = 100 + 300 = 400 مللي.',
+    cue: '“add … mL of water” → V2 = V1 + water'
+  },
+  {
+    s: 'w',
+    en: 'You dilute 100 mL to a final volume of 400 mL. How much water did you add?',
+    ar: 'خففت 100 مللي لحد حجم نهائي 400 مللي. ضفت كام مية؟',
+    opts: ['300 mL: V2 − V1', '400 mL', '100 mL', 'It cannot be found without the strength'],
+    a: 0,
+    why: 'The final volume already includes the 100 mL you started with, so the water is 400 − 100 = 300 mL.',
+    whyAr: 'الحجم النهائي فيه الـ100 مللي اللي بدأت بيهم، فالمية = 400 − 100 = 300 مللي.',
+    cue: '“dilute to” → water = V2 − V1'
+  },
+  {
+    s: 'w',
+    en: 'When do you subtract V1 from V2?',
+    ar: 'إمتى تطرح V1 من V2؟',
+    opts: ['Only when the question asks for the water added', 'Always, in every dilution question', 'Never, V2 is the answer', 'Only in alligation questions'],
+    a: 0,
+    why: 'If the question wants the final volume or the final strength, V2 is the answer. Subtract only when it asks how much water you pour in.',
+    whyAr: 'لو السؤال طالب الحجم النهائي أو التركيز النهائي، يبقى V2 هو الإجابة. اطرح بس لما يسأل عن المية اللي بتضيفها.',
+    cue: '“how much water must be added”'
+  },
+  {
+    s: 'w',
+    en: 'Subtract which from which?',
+    ar: 'تطرح مين من مين؟',
+    opts: ['Final volume minus starting volume: V2 − V1', 'Starting minus final: V1 − V2', 'Water minus solution', 'Strength minus strength'],
+    a: 0,
+    why: 'V2 is always the larger number, because all you did was add solvent. V1 − V2 would give a negative volume.',
+    whyAr: 'V2 دايمًا الرقم الأكبر، لأنك بس ضفت مذيب. V1 − V2 هيطلع حجم سالب.',
+    cue: 'the water is the difference, so it is V2 − V1'
+  },
+  {
+    s: 'w',
+    en: 'In an alligation, what strength do you give to water?',
+    ar: 'في الشبكة، المية تركيزها كام؟',
+    opts: ['0 %', '100 %', 'The strength of the other solution', 'Water cannot enter an alligation'],
+    a: 0,
+    why: 'Water carries no drug, so it is a 0 % component. That is exactly why a lattice that includes water still works.',
+    whyAr: 'المية مفيهاش دواء، فهي مكوّن 0%. وعشان كده الشبكة اللي فيها مية بتشتغل عادي.',
+    cue: 'water = the 0 % component'
+  },
+  {
+    s: 'w',
+    en: 'You mix 100 mL of 90 %v/v with 100 mL of 15 %v/v and want the strength of the mixture. Do you subtract the volumes?',
+    ar: 'خلطت 100 مللي 90% مع 100 مللي 15% وعايز تركيز الخليط. تطرح الأحجام؟',
+    opts: ['No, you add them: the final volume is 200 mL', 'Yes, 100 − 100', 'Yes, 90 − 15', 'Only if water is added'],
+    a: 0,
+    why: 'In a medial alligation the volumes add up. Subtraction belongs only to the question “how much water did I add”.',
+    whyAr: 'في الـmedial الأحجام بتتجمع. الطرح بيتعلق بس بسؤال “كام مية ضفت”.',
+    cue: 'mixing = add volumes; asking for the water = subtract'
+  },
+  {
+    s: 'w',
+    en: '“Make up to 250 mL with water” — is 250 mL the water, or the final volume?',
+    ar: '“كمّل بالميّة لحد 250 مللي” — الـ250 دي المية ولا الحجم النهائي؟',
+    opts: ['The final volume; the water is 250 minus what you already have', 'The water you pour in', 'Both', 'Neither, it is the drug weight'],
+    a: 0,
+    why: '“Make up to” means fill until the level reaches the mark, so the number is V2. The water itself is V2 − V1.',
+    whyAr: '“كمّل لحد” معناها املأ لحد العلامة، فالرقم هو V2. المية نفسها = V2 − V1.',
+    cue: '“make up to” = final volume'
+  },
+  {
+    s: 'w',
+    en: 'Ethanol 90 %v/v and water are mixed. Why is the final volume not exactly the two volumes added?',
+    ar: 'إيثانول 90% v/v ومية اتخلطوا. ليه الحجم النهائي مش بالظبط مجموع الحجمين؟',
+    opts: ['Alcohol and water contract on mixing, so volumes are not strictly additive', 'Because water is 0 %', 'Because ethanol evaporates', 'They are exactly additive, there is no trap'],
+    a: 0,
+    why: 'Contraction means the measured final volume can be a little less than the sum. If the question gives you a measured final volume, use that number instead of your own sum.',
+    whyAr: 'الانكماش بيخلي الحجم النهائي المقاس أقل شوية من المجموع. لو السؤال مديك حجم نهائي مقاس، استخدمه هو مش مجموعك.',
+    cue: 'use the volume the question measured'
+  },
+  {
+    s: 'w',
+    en: 'A question says “300 mL of water is added to 100 mL of (C)”. Which volume do you divide by to get the new %v/v?',
+    ar: 'السؤال بيقول “300 مللي مية اتضافوا على 100 مللي من (C)”. تقسم على أنهي حجم؟',
+    opts: ['400 mL', '300 mL', '100 mL', '200 mL'],
+    a: 0,
+    why: 'The new strength is drug over the whole preparation, and the preparation is solution + water = 400 mL.',
+    whyAr: 'التركيز الجديد هو الدواء على المستحضر كله، والمستحضر = محلول + مية = 400 مللي.',
+    cue: 'concentration is over the whole preparation'
+  },
+
+  /* ---------------------------------------------- 04 w/w or v/v */
+  {
+    s: 'u',
+    en: '“%w/w” means:',
+    ar: '“%w/w” معناها:',
+    opts: ['grams of solute in 100 g of preparation', 'grams in 100 mL', 'mL in 100 mL', 'mg in 100 g'],
+    a: 0,
+    why: 'Both the drug and the preparation are weighed. Ointments, creams and powders are written w/w.',
+    whyAr: 'الدواء والمستحضر الاتنين بالوزن. المراهم والكريمات والبودرة بتتكتب w/w.',
+    cue: 'second w = the whole preparation is weighed'
+  },
+  {
+    s: 'u',
+    en: '“%w/v” means:',
+    ar: '“%w/v” معناها:',
+    opts: ['grams of solute in 100 mL of preparation', 'grams in 100 g', 'mL in 100 mL', 'mL in 100 g'],
+    a: 0,
+    why: 'Solid weighed, liquid measured: the usual way to write the strength of a solution.',
+    whyAr: 'الصلب بالوزن والسائل بالحجم: دي الطريقة المعتادة لكتابة تركيز المحاليل.',
+    cue: 'w then v = weight in volume'
+  },
+  {
+    s: 'u',
+    en: '“%v/v” means:',
+    ar: '“%v/v” معناها:',
+    opts: ['mL of liquid in 100 mL of preparation', 'mL in 100 g', 'g in 100 mL', 'g in 100 g'],
+    a: 0,
+    why: 'Both parts are measured, so ethanol 90 %v/v is 90 mL of ethanol made up to 100 mL with water.',
+    whyAr: 'الاتنين بالحجم، فإيثانول 90% v/v يعني 90 مللي إيثانول ونكمّل لـ100 مللي بمية.',
+    cue: 'v/v = volume in volume, alcohol and water'
+  },
+  {
+    s: 'u',
+    en: 'You are given 90 %v/v and 15 %v/v and the answer is asked in %v/v. What must not change during the working?',
+    ar: 'معاك 90% v/v و15% v/v والمطلوب %v/v. إيه اللي ماينفعش يتغير في الحل؟',
+    opts: ['The unit: everything stays v/v and the volumes add', 'You must convert both to w/w first', 'You must convert to ratio strength', 'The unit changes at the answer'],
+    a: 0,
+    why: 'Mixing two v/v solutions keeps v/v. Converting mid-question is how the mark is lost.',
+    whyAr: 'خلط محلولين v/v بيفضل v/v. التحويل في النص هو اللي بيضيع الدرجة.',
+    cue: 'keep the unit the question gave you'
+  },
+  {
+    s: 'u',
+    en: 'An ointment question gives 5 %w/w, 1 %w/w and a 4 %w/w target. What kind of numbers are these?',
+    ar: 'سؤال مرهم مديك 5% و1% وهدف 4% w/w. دي أرقام إيه؟',
+    opts: ['Weight parts: grams per 100 g, so the parts scale to grams', 'Volumes in mL', 'Moles', 'Ratios that cannot be scaled to grams'],
+    a: 0,
+    why: 'w/w parts are weight parts. For 100 g you divide each part by the total parts and multiply by 100.',
+    whyAr: 'أجزاء w/w هي أجزاء بالوزن. للـ100 جرام تقسم كل جزء على مجموع الأجزاء وتضرب في 100.',
+    cue: 'w/w parts scale to grams'
+  },
+  {
+    s: 'u',
+    en: 'The question asks for grams but gives you %v/v strengths. What do you need before you can answer in grams?',
+    ar: 'السؤال طالب جرامات ومديك تركيزات %v/v. محتاج إيه قبل ما تجاوب بالجرام؟',
+    opts: ['A density to turn volume into weight', 'Nothing, %v/v is already grams', 'You divide by 100', 'You use alligation alternate'],
+    a: 0,
+    why: 'v/v gives you volumes. Without a density you cannot produce a weight, so first check that the question really wants a weight.',
+    whyAr: 'v/v بيديك أحجام. من غير كثافة مش هتقدر تطلع وزن، فاتأكد الأول إن السؤال طالب وزن فعلًا.',
+    cue: 'read the unit the answer is asked in'
+  },
+
+  /* ---------------------------------------------- 05 ratio <-> % */
+  {
+    s: 'r',
+    en: 'Convert 1:4000 to a percentage.',
+    ar: 'حوّل 1:4000 لنسبة مئوية.',
+    opts: ['0.025 %', '0.25 %', '2.5 %', '1.4 %'],
+    a: 0,
+    why: 'Percentage = 100 ÷ X = 100 ÷ 4000 = 0.025 %w/v.',
+    whyAr: 'النسبة المئوية = 100 ÷ X = 100 ÷ 4000 = 0.025% w/v.',
+    cue: 'ratio to % = 100 ÷ X'
+  },
+  {
+    s: 'r',
+    en: 'Convert 0.5 % to a ratio strength.',
+    ar: 'حوّل 0.5% لنسبة 1:X.',
+    opts: ['1:200', '1:50', '1:500', '1:20'],
+    a: 0,
+    why: 'X = 100 ÷ percentage = 100 ÷ 0.5 = 200, so the strength is 1:200.',
+    whyAr: 'X = 100 ÷ النسبة = 100 ÷ 0.5 = 200، يعني 1:200.',
+    cue: '% to ratio = 100 ÷ %'
+  },
+  {
+    s: 'r',
+    en: '“1:70 w/v” tells you:',
+    ar: '“1:70 w/v” معناها:',
+    opts: ['1 g of drug in 70 mL of preparation', '1 g in 100 mL', '70 g in 100 mL', '1 mL in 70 mL'],
+    a: 0,
+    why: 'The ratio always reads as 1 part drug in X parts of preparation, and w/v fixes the units as grams in millilitres.',
+    whyAr: 'النسبة دايمًا جزء دواء في X جزء من المستحضر، وw/v بتحدد الوحدات: جرام في مللي.',
+    cue: '1:X w/v = 1 g in X mL'
+  },
+  {
+    s: 'r',
+    en: 'Going from 1:70 to 1:300, what stays the same and what grows?',
+    ar: 'من 1:70 لـ1:300، إيه اللي ثابت وإيه اللي بيكبر؟',
+    opts: ['The drug stays the same; the volume grows', 'The volume stays the same; the drug grows', 'Both grow', 'Both stay the same'],
+    a: 0,
+    why: 'Diluting only adds water: same amount of drug, bigger volume, weaker ratio.',
+    whyAr: 'التخفيف بيضيف مية بس: نفس كمية الدواء، حجم أكبر، نسبة أضعف.',
+    cue: '“dilute to 1:300” = same solute'
+  },
+  {
+    s: 'r',
+    en: 'You have 100 mL of 1:70 and want 1:300. Which expression gives the final volume?',
+    ar: 'معاك 100 مللي 1:70 وعايز 1:300. أنهي تعبير يديك الحجم النهائي؟',
+    opts: ['V2 = V1 × 300 ÷ 70', 'V2 = V1 × 70 ÷ 300', 'V2 = 100 + 300', 'V2 = 300 − 70'],
+    a: 0,
+    why: 'The drug is constant, so volume × strength is constant. The volume must grow by the factor the ratio grew: 300 ÷ 70.',
+    whyAr: 'الدواء ثابت، يعني الحجم × التركيز ثابت. الحجم لازم يكبر بنفس معامل النسبة: 300 ÷ 70.',
+    cue: 'same drug → V2 = V1 × new X ÷ old X'
+  },
+  {
+    s: 'r',
+    en: 'The water to add when taking 100 mL of 1:70 up to 1:300 is:',
+    ar: 'المية اللي تضيفها عشان تحوّل 100 مللي من 1:70 لـ1:300 هي:',
+    opts: ['V2 − V1, after V2 is found from the ratio', 'V2 itself', '300 − 70', '100 × 70 ÷ 300'],
+    a: 0,
+    why: 'Find the final volume from the ratio first, then subtract the 100 mL you already have. The ratio formula gives the volume, never the water.',
+    whyAr: 'اطلع الحجم النهائي من النسبة الأول، وبعدين اطرح الـ100 اللي معاك. معادلة النسبة بتديك الحجم مش المية.',
+    cue: 'water = V2 − V1, always last'
+  },
+
+  /* ---------------------------------------------- 06 two or three */
+  {
+    s: 'c',
+    en: '“Mix 100 mL of (B) with 100 mL of 15 %v/v” — how many components are in the mixture?',
+    ar: '“اخلط 100 مللي من (B) مع 100 مللي 15% v/v” — كام مكوّن في الخليط؟',
+    opts: ['Two', 'Three', 'One', 'Four'],
+    a: 0,
+    why: 'Two liquids, each with a strength. One lattice, or one medial calculation, covers it.',
+    whyAr: 'سائلين، كل واحد له تركيز. شبكة واحدة أو حساب medial واحد بيكفي.',
+    cue: 'two strengths, one target'
+  },
+  {
+    s: 'c',
+    en: '“Prepare 4 %w/w from 5 %, 1 % and 0.5 %” — how many components?',
+    ar: '“حضّر 4% w/w من 5% و1% و0.5%” — كام مكوّن؟',
+    opts: ['Three', 'Two', 'Four', 'One'],
+    a: 0,
+    why: 'Three strengths are given. The target lies below the strongest and above the other two, so the strongest is on one side of the target and the other two on the other side.',
+    whyAr: 'تلات تركيزات معطاة. الهدف أقل من الأقوى وأعلى من الاتنين التانيين، فالأقوى في ناحية والاتنين التانيين في الناحية التانية.',
+    cue: 'three strengths for one target'
+  },
+  {
+    s: 'c',
+    en: 'With three components, how many lattices do you draw?',
+    ar: 'مع تلات مكوّنات، ترسم كام شبكة؟',
+    opts: ['One for each pair, sharing the component that sits alone on its side', 'One lattice for all three at once', 'Three, one per component', 'None, use C1V1 = C2V2'],
+    a: 0,
+    why: 'For a 4 % target from 5 %, 1 % and 0.5 %, you draw 5 % against 1 % and 5 % against 0.5 %, then add the two parts that belong to 5 %.',
+    whyAr: 'لهدف 4% من 5% و1% و0.5%، ترسم 5% مع 1% و5% مع 0.5%، وبعدين تجمع الجزئين بتوع الـ5%.',
+    cue: 'one lattice per pair, shared parts added'
+  },
+  {
+    s: 'c',
+    en: 'In the lidocaine question (5 %, 1 %, 0.5 %, target 4 %), which component appears in both lattices?',
+    ar: 'في مسألة الليدوكايين (5% و1% و0.5% والهدف 4%)، أنهي مكوّن بيتكرر في الشبكتين؟',
+    opts: ['5 %w/w, the strongest one', '1 %w/w', '0.5 %w/w', 'The target, 4 %w/w'],
+    a: 0,
+    why: 'The strongest sits alone on one side of the target, so it is used against each of the two weaker ones and its parts are added.',
+    whyAr: 'الأقوى لوحده في ناحية من الهدف، فبيتستخدم مع كل واحد من الأضعف، وأجزاؤه بتتجمع.',
+    cue: 'the odd one out is the shared component'
+  },
+  {
+    s: 'c',
+    en: 'What do you divide by to turn the parts into grams for 100 g?',
+    ar: 'تقسم على إيه عشان تحوّل الأجزاء لجرامات للـ100 جرام؟',
+    opts: ['The sum of the simplified parts', 'The sum of the parts before simplifying', 'The target strength', '100'],
+    a: 0,
+    why: 'Simplify first, then add the parts: each part ÷ total × 100 g. Using the pre-simplified total is the commonest slip.',
+    whyAr: 'بسّط الأول وبعدين اجمع الأجزاء: كل جزء ÷ المجموع × 100 جرام. استخدام المجموع قبل التبسيط أشهر غلطة.',
+    cue: 'total parts = the simplified parts added'
+  }
+];
+
+
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const home = $('home'), drill = $('drill'), done = $('done');
+  const state = { queue: [], pos: 0, right: 0, missed: [], answered: false, section: null };
+
+  function shuffle(a) {
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+
+  function buildHome() {
+    const cards = $('cards');
+    cards.innerHTML = '';
+    SECTIONS.forEach((s) => {
+      const n = QDATA.filter((q) => q.s === s.id).length;
+      const b = document.createElement('button');
+      b.className = 'card';
+      b.innerHTML = '<div class="num">' + s.n + '</div><div class="txt"><div class="t-en">' + s.title +
+        '</div><div class="t-ar">' + s.ar + ' · ' + s.subAr + '</div></div><div class="cnt">' + n + '</div>';
+      b.onclick = () => start(s.id);
+      cards.appendChild(b);
+    });
+    const mix = document.createElement('button');
+    mix.className = 'card mix';
+    mix.innerHTML = '<div class="num">✦</div><div class="txt"><div class="t-en">Mix all of them</div>' +
+      '<div class="t-ar">كل الأنواع مخلوطة · الترتيب عشوائي</div></div><div class="cnt">' + QDATA.length + '</div>';
+    mix.onclick = () => start(null);
+    cards.appendChild(mix);
+  }
+
+  function start(sectionId) {
+    state.section = sectionId;
+    let idx = QDATA.map((q, i) => i);
+    if (sectionId) idx = idx.filter((i) => QDATA[i].s === sectionId);
+    state.queue = shuffle(idx.slice());
+    state.pos = 0; state.right = 0; state.missed = [];
+    home.classList.remove('on'); done.classList.remove('on'); drill.classList.add('on');
+    document.body.classList.add('in-drill');
+    window.scrollTo(0, 0);
+    render();
+  }
+
+  function render() {
+    const qi = state.queue[state.pos];
+    const q = QDATA[qi];
+    state.answered = false;
+    $('panel').classList.remove('on');
+    $('next').style.visibility = 'hidden';
+    $('q-en').textContent = q.en;
+    $('q-ar').textContent = q.ar;
+    const sec = SECTIONS.find((s) => s.id === q.s);
+    $('chip').textContent = sec.n + ' · ' + sec.title + ' · ' + sec.ar;
+    $('counter').textContent = (state.pos + 1) + ' / ' + state.queue.length;
+    $('bar').style.width = (state.pos / state.queue.length * 100) + '%';
+
+    const order = shuffle(q.opts.map((t, i) => ({ t, i })));
+    const box = $('opts');
+    box.innerHTML = '';
+    order.forEach((o, k) => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.innerHTML = '<span class="k">' + 'ABCD'[k] + '</span><span>' + o.t + '</span>';
+      if (o.i === q.a) state.correctBtn = b;
+      b.onclick = () => answer(b, o.i === q.a, q);
+      box.appendChild(b);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function answer(btn, correct, q) {
+    if (state.answered) return;
+    state.answered = true;
+    const opts = Array.from(document.querySelectorAll('.opt'));
+    opts.forEach((el) => { el.classList.add('dim'); el.onclick = null; });
+    btn.classList.remove('dim');
+    if (correct) { btn.classList.add('good'); state.right++; }
+    else {
+      btn.classList.add('bad');
+      state.missed.push({ q: q.en, cue: q.cue });
+      if (state.correctBtn) { state.correctBtn.classList.remove('dim'); state.correctBtn.classList.add('good'); }
+    }
+    const v = $('verdict');
+    v.className = 'verdict ' + (correct ? 'ok' : 'no');
+    v.textContent = correct ? '✓ Right — that is the method.' : '✕ Not this one. The right answer is highlighted.';
+    $('why-en').textContent = q.why;
+    $('why-ar').textContent = q.whyAr;
+    $('cue-val').textContent = q.cue;
+    $('panel').classList.add('on');
+    setTimeout(function(){ $('panel').scrollIntoView({ block: 'center' }); }, 80);
+    $('next').style.visibility = 'visible';
+    $('next').textContent = state.pos + 1 === state.queue.length ? 'See the result' : 'Next';
+    $('bar').style.width = ((state.pos + 1) / state.queue.length * 100) + '%';
+  }
+
+  function next() {
+    if (state.pos + 1 >= state.queue.length) return finish();
+    state.pos++;
+    render();
+  }
+
+  function finish() {
+    drill.classList.remove('on');
+    done.classList.add('on');
+    document.body.classList.remove('in-drill');
+    $('score').textContent = state.right + ' / ' + state.queue.length;
+    const miss = $('miss');
+    miss.innerHTML = '';
+    if (!state.missed.length) {
+      const d = document.createElement('div');
+      d.className = 'row';
+      d.textContent = 'Clean run. Nothing missed.';
+      miss.appendChild(d);
+    } else {
+      state.missed.forEach((m) => {
+        const d = document.createElement('div');
+        d.className = 'row';
+        d.innerHTML = '<b>' + m.cue + '</b><br>' + m.q;
+        miss.appendChild(d);
+      });
+    }
+    window.scrollTo(0, 0);
+  }
+
+  $('next').onclick = next;
+  $('exit').onclick = () => { drill.classList.remove('on'); done.classList.remove('on'); home.classList.add('on'); document.body.classList.remove('in-drill'); window.scrollTo(0, 0); };
+  $('home-btn').onclick = () => { done.classList.remove('on'); home.classList.add('on'); window.scrollTo(0, 0); };
+  $('again').onclick = () => {
+    if (!state.missed.length) return start(state.section);
+    const wanted = new Set(state.missed.map((m) => m.q));
+    state.queue = QDATA.map((q, i) => i).filter((i) => wanted.has(QDATA[i].en));
+    state.queue = shuffle(state.queue);
+    state.pos = 0; state.right = 0; state.missed = [];
+    done.classList.remove('on'); drill.classList.add('on');
+    render();
+  };
+  $('lang').onclick = () => {
+    document.body.classList.toggle('hide-ar');
+    $('lang').classList.toggle('off', document.body.classList.contains('hide-ar'));
+  };
+
+  buildHome();
+  home.classList.add('on');
+  const h = (location.hash || '').replace('#', '');
+  if (h && (h === 'all' || SECTIONS.some((s) => s.id === h))) start(h === 'all' ? null : h);
+})();
+  </script>
+</body>
+</html>
